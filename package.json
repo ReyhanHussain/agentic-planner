@@ -1,0 +1,59 @@
+{
+  "name": "orbit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "dev:external": "tsx watch src/server/index.ts",
+    "build": "tsc --noEmit && vite build && esbuild src/server/index.ts --bundle --platform=node --packages=external --format=esm --outfile=dist/server/index.js",
+    "start": "node dist/server/index.js",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "seed": "tsx scripts/seed.ts",
+    "setup": "node scripts/setup.mjs",
+    "doctor": "tsx scripts/doctor.ts",
+    "dev:local": "ORBIT_LOCAL_DB=1 tsx scripts/dev.ts",
+    "format": "prettier --write src tests scripts"
+  },
+  "dependencies": {
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0",
+    "lucide-react": "^0.468.0",
+    "luxon": "^3.6.1",
+    "mongoose": "^8.13.0",
+    "openai": "^7.71.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/express": "^5.0.1",
+    "@types/express-session": "^1.18.1",
+    "@types/luxon": "^3.6.2",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/supertest": "^6.0.2",
+    "@vitejs/plugin-react": "^4.4.0",
+    "esbuild": "^0.25.3",
+    "jsdom": "^31.0.1",
+    "mongodb-memory-server": "^10.1.4",
+    "node": "^22.23.5",
+    "prettier": "^3.10.2",
+    "supertest": "^7.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.0",
+    "vitest": "^5.1.2"
+  }
+}

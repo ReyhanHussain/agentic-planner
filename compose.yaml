@@ -1,0 +1,19 @@
+services:
+  orbit:
+    build: .
+    ports: ["3001:3001"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/orbit
+      SESSION_SECRET: ${SESSION_SECRET:?Set a random secret of at least 32 characters}
+      APP_ORIGIN: ${APP_ORIGIN:-https://orbit.example.com}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      NODE_ENV: production
+      HOST: 0.0.0.0
+    depends_on: [mongo]
+    restart: unless-stopped
+  mongo:
+    image: mongo:7
+    volumes: ["orbit-data:/data/db"]
+    restart: unless-stopped
+volumes:
+  orbit-data:
